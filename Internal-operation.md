@@ -4,6 +4,12 @@ The software is directly written in assembler. It is highly optimized and
 very compact (only 1.8kB), but the documentation is sparse and the code not
 too easy to understand. Here I try to add some documenation.
 
+The most important bits so far:
+
+- explaining the used measurement units (see below)
+- how to [control the motor current without even measuring it](https://github.com/tenbaht/servo-motor-controller/wiki/Using-the-different-modes#mode-1-torque-control-loop)
+- the mysterious [P-values explained](https://github.com/tenbaht/servo-motor-controller/wiki/Meaning-of-the-parameters)
+- how to [measure the back-EMF](https://github.com/tenbaht/servo-motor-controller/wiki/P5:-The-back-EMF-compensation-factor-(Eg))
 
 ## Measurement units
 
