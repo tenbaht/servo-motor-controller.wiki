@@ -17,18 +17,14 @@ the amount of the generated voltage. The speed needs to be steady only on a
 millisecond scale, thanks to inertia that is very easy to achieve even by
 hand. Situations like this is what DSOs are made for!
 
-P5'[V/kHz] = Vemf[V] / (4*fenc[kHz])
+![P5'[V/kHz] = Vemf[V] / (4*fenc[kHz])](https://user-images.githubusercontent.com/16648613/52167451-7ca06f00-271b-11e9-9e85-1b07860ff759.jpg)
 
-![alttext](http://www.sciweavers.org/tex2img.php?eq=P5%27%20%5B%20%5Cfrac%7BV%7D%7BkHz%7D%20%5D%20%3D%20%5Cfrac%20%7BV_%7Bemf%7D%20%5BV%5D%7D%7B4%2Af_%7Benc%7D%20%5BkHz%5D%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="P5' [ \frac{V}{kHz} ] = \frac {V_{emf} [V]}{4*f_{enc} [kHz]})
-
-![alttext](http://www.sciweavers.org/tex2img.php?eq=P5%27%20%5B%20%5Cfrac%7BV%7D%7BkHz%7D%20%5D%20%3D%20%5Cfrac%20%7BV_%7Bemf%7D%20%5BV%5D%7D%7B4%2Af_%7Benc%7D%20%5BkHz%5D%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="P5' [ \frac{V}{kHz} ] = \frac {V_{emf} [V]}{4*f_{enc} [kHz]})
-
-![alttext](http://www.sciweavers.org/tex2img.php?eq=P5%27%20%5B%20%5Cfrac%7BV%7D%7BkHz%7D%20%5D%20%3D%20%5Cfrac%20%7BV_%7Bemf%7D%20%5BV%5D%7D%7B4%2Af_%7Benc%7D%20%5BkHz%5D%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
 
 Divide this by the maximum driver output voltage of your application and
 convert it into a 8:8 fixed point value to find the value for P5:
 
-P5[1/kHz = ms] = 256 * P5'[V/kHz] / Vmax[V]
+![P5[1/kHz = ms] = 256 * P5'[V/kHz] / Vmax[V]](https://user-images.githubusercontent.com/16648613/52167428-259a9a00-271b-11e9-8781-9edfb9f26df3.jpg)
+
 
 ## Calculation of P5
 
