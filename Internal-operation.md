@@ -18,3 +18,28 @@ too easy to understand. Here I try to add some documenation.
   current, similar to the voltage.
 - gains are just numbers as 8.8 fixed point.
 
+
+
+#### encoder resolution
+The datasheet specifies the resolution of the physical line pattern. "150 lpi" actually means 150 line pairs of black and white strips per inch, "400 lpr" means 400 line pairs per revolution. These are the numbers Elm refers
+to in his parameter calculation formulas.
+
+#### encoder counts
+The software decodes the two encoder encoder outputs and generates 4 counts
+per line pair. A 150 lpi encoder results in 600 position counts per inch.
+Signed 24 bit.
+
+#### speed
+Is measured and specified as the frequency of the encoder counts in kHz (or
+counts/ms if you prefer). The internal loop runs every millisecond and speed
+is simply the number of encoder counts since the last run. Unsigned 16 bit.
+
+#### motor voltage/torque/back-EMF-Voltage
+Is specified as a proportion of the full scale value. The voltages refer to
+the maximum output voltage of the motor driver. This is the supply voltage
+minus the driver losses.
+
+These numbers are represented as a signed fixed point 8:8 value. They
+are by definition smaller than one. That means the higher byte is only the
+sign and the lower byte contains the actual value.
+
