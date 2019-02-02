@@ -45,3 +45,40 @@ counter-voltage, leaving more voltage for the internal resistance Ri,
 resulting in a higher current consumption - that's where the energy for
 driving the load comes from.
 
+### Calculating the back-EMF
+
+The idea of the torque control loop is to take the self-generated counter
+voltage out of the equation. It measures the speed, calculates the voltage
+the motor is generating for this speed and increases the input voltage by
+exactly this amount to compensate for the Back-EMF.
+
+Of cause, this is not a stable state. Without a load, the motor speed would
+run away until the driver maxes out. But that is correct, the goal is to set
+a constant torque which must result in a constant acceleration.
+
+The voltage is not calculated in Volts but as a fraction of the maximum
+motor voltage - which is pretty much the definition of a PWM value.
+This fraction is represented as a 8:8 fixed-point value, meaning it is
+multiplied by 256 to map the range [0.0;1.0] into [0;256] - which happens to
+be a perfect match for the PWM value range.
+
+The speed is in pulses/ms. The motor parameter P5 is the fraction of Vmax
+the motor generates per speed-puls as a 8:8 fixed-point value, meaning the
+fraction is multiplied by 256. So all that's required to compensate for the
+back-EMF voltage is:
+
+        val += P5 * speed;
+
+The result can be fed into the PWM output function `tap_voltage`. Now the
+input value does not refer to the total motor voltage anymore but to the
+voltage across Ri. Because Ri is constant, this is propotional to the
+current through the motor.
+
+So by one simple calculation the PWM value does not set the motor voltage
+anymore, but the current - which sets the torque. Slick, isn't it?
+
+More on the idea behind back-EMF compensation for sensorless speed control
+of brushed DC motors in the application note [AB-026: Sensorless Speed
+Stabiliser for a DC
+Motor](https://www.precisionmicrodrives.com/content/ab-026-sensorless-speed-stab
+by Precision Microdrives.
